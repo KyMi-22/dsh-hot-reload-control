@@ -1,6 +1,6 @@
 {
   "name": "dsh-hot-reload-control",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "DSH 设置页的一键「热重载 / 重启应用」下拉按钮：热重载通过官方 HMR 重新组合插件树并刷新页面，重启由分离助手重新拉起桌面应用。",
   "type": "module",
   "main": "lib/index.js",
@@ -34,7 +34,7 @@
   ],
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.2.0-rc.1 <0.3.0-0"
+    "dsh": "^0.3.0-rc.2"
   },
   "scripts": {
     "check": "node --check lib/index.js && node --check lib/restart-helper.js && node --check lib/client.js",
@@ -56,11 +56,11 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-client-locale": ">=0.1.0-rc.6 <0.3.0-0",
-    "@deepseek-ai/dsh-client-ui-settings": ">=0.1.0-rc.6 <0.3.0-0",
-    "@deepseek-ai/dsh-client-ui-settings-general": ">=0.1.0-rc.6 <0.3.0-0",
-    "react": "^18.2.0"
+    "@deepseek-ai/cordis": "^4.2.0",
+    "@deepseek-ai/dsh-client-locale": "^0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-settings": "^0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-settings-general": "^0.3.0-rc.2",
+    "react": "^19.3.1"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {

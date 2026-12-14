@@ -1,7 +1,8 @@
 import { PassThrough } from 'node:stream'
-import { apply } from '../lib/index.js'
+import { apply, inject } from '../lib/index.js'
 
 let handler
+let route
 const calls = { hmr: 0, restart: 0 }
 const fakeHmr = {
   runExclusive: async (fn) => {
@@ -19,16 +20,20 @@ const ctx = {
     if (name === 'jobs') return { list: () => [{ status: 'running' }] }
     return undefined
   },
-  connection: { requestRejection: () => undefined },
   webServer: {
     port: 1781,
-    register: (route) => {
-      handler = route.handler
+    register: (definition) => {
+      route = definition
+      handler = definition.handler
       return () => {}
     },
   },
 }
+if (JSON.stringify(inject) !== JSON.stringify(['webServer'])) {
+  throw new Error(`unexpected inject list: ${JSON.stringify(inject)}`)
+}
 apply(ctx)
+if (route?.auth !== 'required') throw new Error('the route must require WebServer admission')
 
 function req(body) {
   const stream = new PassThrough()

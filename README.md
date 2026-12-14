@@ -18,7 +18,7 @@
 - **重启应用**：完整重启桌面端。适合热重载覆盖不到的情况。会中断正在运行的任务，有任务时会先确认。
 - 重启日志：`%USERPROFILE%\.dsh\dsh-hot-reload-control\restart.log`
 
-要求 DSH 0.2.x。热重载需要 Host 启用 HMR，桌面版默认开启。
+要求 DSH 0.3.x（`engines.dsh: ^0.3.0-rc.2`）。热重载需要 Host 启用 HMR，桌面版默认开启。DSH 0.2.x 请继续使用 1.0.3。
 
 ## 安装
 
@@ -47,7 +47,7 @@
 3. 在「包名或地址」里填 tgz 的**完整路径**，例如：
 
    ```
-   C:\Users\你\Downloads\dsh-hot-reload-control-1.0.2.tgz
+   C:\Users\你\Downloads\dsh-hot-reload-control-1.0.4.tgz
    ```
 
 4. 点 **安装**，然后在「已安装插件」里把 **热重载 / 重启** 右侧的开关打开
@@ -57,7 +57,7 @@
 命令行装 tgz 同理：
 
 ```powershell
-dsh plugin --profile desktop add C:\Users\你\Downloads\dsh-hot-reload-control-1.0.2.tgz
+dsh plugin --profile desktop add C:\Users\你\Downloads\dsh-hot-reload-control-1.0.4.tgz
 ```
 
 ### 命令行安装 GitHub 版本
